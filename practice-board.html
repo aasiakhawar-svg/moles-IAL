@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IAL Edexcel Practice Board – Aasia Khawar</title>
+<meta name="claude:search" content="Interactive chemistry practice board for Pearson Edexcel IAL. Thirteen calculation questions sorted into four types (moles and Mr, concentration and ions, gas volumes, atom economy and yield). A pen animates each worked solution, then students try a new question. Colourful notebook style.">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2340;--mut:#6b6485;--paper:#fffdf5;--line:#cfe3f7;
+--c1:#e8590c;--c2:#1c7ed6;--c3:#2f9e44;--c4:#9c36b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1730;--card:#272142;--ink:#f3eefc;--mut:#b6add3;--paper:#2f2850;--line:#3d3566}}
+:root[data-theme="dark"]{--bg:#1b1730;--card:#272142;--ink:#f3eefc;--mut:#b6add3;--paper:#2f2850;--line:#3d3566}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{text-align:center;padding:28px 14px 18px;background:linear-gradient(135deg,#ff922b,#f06595,#7950f2,#339af0);color:#fff}
+header h1{margin:0;font-size:clamp(22px,5vw,34px)}header p{margin:6px 0 0;opacity:.95}
+.mol{font-size:34px;letter-spacing:8px}
+main{max-width:860px;margin:auto;padding:14px}
+.sec{border-radius:20px;background:var(--card);margin:22px 0;overflow:hidden;border:3px solid var(--c)}
+.sec>h2{margin:0;padding:14px 16px;background:var(--c);color:#fff;font-size:20px}
+.formula{margin:12px 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);font-weight:600}
+.q{margin:14px 16px;padding:12px;border:2px dashed var(--c);border-radius:14px}
+.q b.tag{background:var(--c);color:#fff;border-radius:8px;padding:1px 8px;margin-right:6px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px;background:var(--c);color:#fff;font-weight:600;margin:6px 6px 0 0}
+.board{display:none;margin-top:10px;padding:10px 14px;min-height:60px;border-radius:10px;background:var(--paper);border:2px solid var(--line);
+background-image:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);line-height:28px;font-family:"Comic Sans MS","Segoe Print",cursive}
+.board .h{color:var(--c2);font-weight:700}.board .c{color:var(--ink)}.board .a{color:#2f9e44;font-weight:800;background:#d3f9d8;color:#1b5e20;padding:0 6px;border-radius:6px}
+.pen{display:inline-block;animation:w .3s infinite alternate}@keyframes w{to{transform:translateY(-3px) rotate(-12deg)}}
+.turn{margin:14px 16px 18px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);border:3px solid var(--c)}
+.turn input{font:inherit;padding:7px;border-radius:8px;border:2px solid var(--c);width:130px;background:var(--card);color:var(--ink)}
+.fb{margin-top:8px;font-weight:700}
+footer{text-align:center;padding:20px;color:var(--mut)}
+</style></head><body>
+<header><div class="mol">⚗️ 🧪 🔬 ⚛️</div><h1>IAL Pearson Edexcel Practice Board</h1><p>Calculation types: watch the pen solve, then it’s your turn! · by Teacher Aasia Khawar</p></header>
+<main id="m"></main>
+<footer>© Aasia Khawar · IAL Pearson Edexcel Practice Board</footer>
+<script>
+const G=[
+{c:"var(--c1)",t:"🧮 Type 1 · Moles, Mr & Avogadro",f:"n = m ÷ Mr   ·   N = n × L (L = 6.02×10²³)   ·   atoms ratio = moles ratio",
+qs:[
+["Q8 · Relative formula mass of Na₂CO₃·10H₂O? (A 106 B 142 C 274 D 286)",["h|Add the Mr of the salt and the water of crystallisation","c|Na₂CO₃ = 2×23 + 12 + 3×16 = 106","c|10H₂O = 10 × (2×1 + 16) = 180","c|106 + 180 = 286","a|Answer D = 286"]],
+["Q1 · Mass of a sample of 1.51×10²³ molecules of bromine? (A 20.0 B 40.1 C 318.5 D 637.1 g)",["h|Molecules → moles: n = N ÷ L","c|n = 1.51×10²³ ÷ 6.02×10²³ = 0.251 mol","h|Bromine is diatomic, Br₂: Mr = 2 × 79.9 = 159.8","c|m = n × Mr = 0.251 × 159.8 = 40.1 g","a|Answer B = 40.1 g"]],
+["Q1 · How many atoms in 17.0 g of H₂O₂? (A 3.01×10²³ B 6.02×10²³ C 1.20×10²⁴ D 2.41×10²⁴)",["h|Mr H₂O₂ = 2 + 32 = 34","c|n = 17.0 ÷ 34 = 0.500 mol of molecules","h|Each molecule has 4 atoms (2 H + 2 O)","c|atoms = 0.500 × 4 × 6.02×10²³ = 1.20×10²⁴","a|Answer C"]],
+["Q16(a) · How many atoms in 9.74 g of H₂S? (A 1.72×10²³ B 5.16×10²³ C 5.86×10²⁴ D 1.76×10²⁵)",["c|Mr H₂S = 2 + 32.1 = 34.2","c|n = 9.74 ÷ 34.2 = 0.285 mol","h|3 atoms per molecule (2 H + 1 S)","c|0.285 × 3 × 6.02×10²³ ≈ 5.1×10²³","a|Closest: B 5.16×10²³"]],
+["Q2 · Sample has 5.0 g He and 5.0 g Ne. Ratio of He atoms : Ne atoms? (A 1:1 B 5:2 C 1:5 D 5:1)",["h|Same number of moles = same number of atoms","c|He: 5.0 ÷ 4.0 = 1.25 mol","c|Ne: 5.0 ÷ 20.2 = 0.248 mol","c|1.25 : 0.248 = 5.05 : 1","a|Answer D = 5 : 1"]]],
+turn:["How many atoms are in 9.0 g of water, H₂O? (Mr = 18). Answer in ×10²³","9.03",.02,"×10²³ atoms","n = 9.0÷18 = 0.50 mol; × 3 atoms; × 6.02×10²³"]},
+{c:"var(--c2)",t:"💧 Type 2 · Concentration & Number of Ions",f:"c = n ÷ V (V in dm³ = cm³ ÷ 1000)   ·   ions = n × ions per formula unit",
+qs:[
+["Q2 · 10.0 g KCl made up to 250.0 cm³. Concentration in mol dm⁻³? (A 0.134 B 0.536 C 10.0 D 40.0)",["c|n = 10.0 ÷ 74.6 = 0.134 mol","h|Convert volume: 250.0 cm³ ÷ 1000 = 0.250 dm³","c|c = 0.134 ÷ 0.250 = 0.536 mol dm⁻³","a|Answer B"]],
+["Q3 · 5.72 g Na₂CO₃·10H₂O in 250 cm³. Concentration? (A 0.020 B 0.080 C 0.054 D 0.220)",["h|Use the hydrated Mr = 286","c|n = 5.72 ÷ 286 = 0.0200 mol","c|c = 0.0200 ÷ 0.250 = 0.080 mol dm⁻³","a|Answer B"]],
+["Q9 · Which solution has the SMALLEST number of ions? (A 0.25 dm³ 0.080 NaCl B 0.40 dm³ 0.050 K₂SO₄ C 0.30 dm³ 0.060 Ca(NO₃)₂ D 0.20 dm³ 0.040 NH₄NO₃)",["h|n = c × V, then × ions per formula","c|A: 0.020 mol × 2 = 0.040","c|B: 0.020 mol × 3 = 0.060","c|C: 0.018 mol × 3 = 0.054","c|D: 0.008 mol × 2 = 0.016","a|Smallest = D"]],
+["Q4 · Which has the GREATEST number of ions? (A 150 cm³ 1.50 Ba(OH)₂ B 450 cm³ 1.25 MgSO₄ C 650 cm³ 0.75 KOH D 800 cm³ 0.45 K₂SO₄)",["c|A: 0.150×1.50 = 0.225 mol × 3 = 0.675","c|B: 0.450×1.25 = 0.5625 mol × 2 = 1.125","c|C: 0.650×0.75 = 0.4875 mol × 2 = 0.975","c|D: 0.800×0.45 = 0.360 mol × 3 = 1.08","a|Greatest = B"]]],
+turn:["4.00 g of NaOH (Mr = 40) is dissolved to make 500 cm³ of solution. Concentration in mol dm⁻³?","0.200",.02,"mol dm⁻³","n = 4.00÷40 = 0.100 mol; V = 0.500 dm³"]},
+{c:"var(--c3)",t:"🎈 Type 3 · Gas Volumes & Gas Laws",f:"n = V ÷ 24 (r.t.p., dm³)   ·   gas volume ratio = mole ratio   ·   pV = nRT (SI units)",
+qs:[
+["Q5 · Which occupies 18.0 dm³ at r.t.p.? (A 34.5 g NO₂ B 25.5 g NH₃ C 11.0 g CO₂ D 5.05 g Ne)",["c|n = 18.0 ÷ 24.0 = 0.750 mol","h|m = n × Mr. Test each:","c|NO₂: 0.750 × 46 = 34.5 g ✔","c|NH₃ 12.75 g ✘ · CO₂ 33 g ✘ · Ne 15.2 g ✘","a|Answer A"]],
+["Q16(b) · Min. volume of O₂ at r.t.p. to make 68.0 kg SO₂ (Step 1: H₂S + 1½O₂ → SO₂ + H₂O)? (A 1590 B 25500 C 38200 D 76400 dm³)",["c|Mr SO₂ = 64.1; n = 68 000 ÷ 64.1 = 1061 mol","h|Ratio SO₂ : O₂ = 1 : 1.5","c|n(O₂) = 1.5 × 1061 = 1591 mol","c|V = 1591 × 24 = 38 200 dm³","a|Answer C"]],
+["Q16(c) · 2H₂S + SO₂ → 2H₂O(g) + 3S(s). 6000 dm³ H₂S + 5000 dm³ SO₂. Total gas at end? (A 6000 B 8000 C 17000 D 26000)",["h|Gas volumes react in the same ratio as moles","c|6000 H₂S needs 6000÷2 = 3000 SO₂","c|SO₂ left over = 5000 − 3000 = 2000 dm³","c|H₂O(g) made = 6000 dm³ (sulfur is solid, not counted)","c|Total = 2000 + 6000 = 8000","a|Answer B"]],
+["Q11 · Pressure (Pa) of 8.00 mol O₂ in 3.00 m³ at 400 K? Use pV = nRT. (A 8.86 B 2810 C 8860 D 79 800)",["h|Rearrange: p = nRT ÷ V","c|p = 8.00 × 8.31 × 400 ÷ 3.00","c|p = 26 592 ÷ 3.00 = 8864 Pa","a|Answer C ≈ 8860 Pa"]]],
+turn:["What volume, in dm³, is occupied by 11.0 g of CO₂ at r.t.p.? (Mr = 44, molar volume 24 dm³)","6.00",.02,"dm³","n = 11.0÷44 = 0.250 mol; V = n × 24"]},
+{c:"var(--c4)",t:"♻️ Type 4 · Atom Economy & Percentage Yield",f:"Atom economy = Mr of desired product ÷ total Mr of ALL products × 100   ·   amount needed = theoretical ÷ yield",
+qs:[
+["Q13 · % atom economy for Ti in TiCl₄ + 4Na → 4NaCl + Ti? (A 17.0 B 22.5 C 25.2 D 45.0)",["c|Mr TiCl₄ = 47.9 + 4×35.5 = 189.9","c|4Na = 92.0, total = 281.9","c|Atom economy = 47.9 ÷ 281.9 × 100","a|= 17.0%  → A"]],
+["Q11(a) · 4NH₃ + 5O₂ → 4NO + 6H₂O. % atom economy for NO? (A 13.2 B 35.7 C 52.6 D 62.5)",["c|Total Mr = 4×17 + 5×32 = 68 + 160 = 228","c|Desired 4NO = 4 × 30 = 120","c|120 ÷ 228 × 100 = 52.6%","a|Answer C"]],
+["Q11(b) · Yield of NO is 65%. Mass of NH₃ (kg) to make 50 kg NO? (A 10.9 B 18.4 C 28.3 D 43.6)",["c|n(NO) = 50 000 ÷ 30 = 1667 mol","h|Ratio NH₃ : NO = 4 : 4 = 1 : 1","c|100% yield: 1667 × 17 = 28.3 kg NH₃","h|Yield is only 65%, so use more","c|28.3 ÷ 0.65 = 43.6 kg","a|Answer D"]]],
+turn:["Fe₂O₃ + 3CO → 2Fe + 3CO₂. Atom economy (%) for making Fe? (Fe = 56, Fe₂O₃ = 160, CO = 28)","45.9",.02,"%","Desired 2Fe = 112; total = 160 + 84 = 244"]}
+];
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(btn,steps,bd){
+ if(bd.dataset.busy)return;bd.dataset.busy=1;bd.style.display="block";bd.innerHTML="";
+ for(const s of steps){const [k,x]=[s.slice(0,1),s.slice(2)];const d=document.createElement("div");d.className=k;
+  const tx=document.createElement("span"),pen=document.createElement("span");pen.className="pen";pen.textContent="✏️";d.append(tx,pen);bd.append(d);
+  for(const ch of x){tx.textContent+=ch;await sl(22)}pen.remove();await sl(250)}
+ delete bd.dataset.busy;
+}
+const m=document.getElementById("m");
+G.forEach((g,gi)=>{
+ const s=document.createElement("section");s.className="sec";s.style.setProperty("--c",g.c);
+ s.innerHTML=`<h2>${g.t}</h2><div class="formula">📌 Key idea: ${g.f}</div>`;
+ g.qs.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<b class="tag">${i+1}</b>${q[0]}<br><button>▶ Watch the pen solve it</button><div class="board"></div>`;
+  const b=d.querySelector("button"),bd=d.querySelector(".board");b.onclick=()=>play(b,q[1],bd);s.append(d)});
+ const [tq,ans,tol,u,hint]=g.turn;const t=document.createElement("div");t.className="turn";
+ t.innerHTML=`<b>🎯 Now it’s YOUR turn!</b><br>${tq}<br><input type="number" step="any" placeholder="answer"> ${u}<br><button>Check ✔</button><button class="hb">💡 Hint</button><div class="fb"></div>`;
+ const inp=t.querySelector("input"),fb=t.querySelector(".fb"),bs=t.querySelectorAll("button");
+ bs[0].onclick=()=>{const v=parseFloat(inp.value);fb.textContent=isNaN(v)?"Type a number first.":Math.abs(v-ans)/ans<=tol?"🌟 Correct! Well done, scientist!":"Not quite — try again or tap the hint.";fb.style.color=fb.textContent[0]=="🌟"?"#2f9e44":"#e03131"};
+ bs[1].onclick=()=>{fb.textContent="💡 "+hint;fb.style.color="inherit"};
+ s.append(t);m.append(s)});
+</script></body></html>
